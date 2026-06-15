@@ -1,4 +1,4 @@
-import type { IngredientCategory } from './enums';
+import type { IngredientCategory, IngredientFlavor } from './enums';
 
 export interface Ingredient {
   id: string;
@@ -7,4 +7,5 @@ export interface Ingredient {
   abv: number;
   description: string;
   color: string;
+  flavor: IngredientFlavor;
 }

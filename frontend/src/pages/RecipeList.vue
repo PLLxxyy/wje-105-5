@@ -52,6 +52,7 @@ import { useIngredientStore } from '../stores/useIngredientStore';
 import { useRecipeStore } from '../stores/useRecipeStore';
 import type { CocktailRecipe, FilterState } from '../types/recipe';
 import { calculateRecipeAbv } from '../utils/abvCalculator';
+import { hasAnyFlavorProfile } from '../utils/flavorCalculator';
 
 const router = useRouter();
 const recipeStore = useRecipeStore();
@@ -67,7 +68,8 @@ function defaultFilters(): FilterState {
     maxAbv: 45,
     difficulties: [],
     tags: [],
-    category: ''
+    category: '',
+    flavors: []
   };
 }
 
@@ -79,7 +81,8 @@ function matchesRecipe(recipe: CocktailRecipe, activeFilters: FilterState): bool
   const matchesDifficulty = activeFilters.difficulties.length === 0 || activeFilters.difficulties.includes(recipe.difficulty);
   const matchesTags = activeFilters.tags.length === 0 || activeFilters.tags.every((tag) => recipe.tags.includes(tag));
   const matchesAbv = calculateRecipeAbv(recipe, ingredients.value) <= activeFilters.maxAbv;
-  return matchesSearch && matchesSpirit && matchesDifficulty && matchesTags && matchesAbv;
+  const matchesFlavors = hasAnyFlavorProfile(recipe, ingredients.value, activeFilters.flavors);
+  return matchesSearch && matchesSpirit && matchesDifficulty && matchesTags && matchesAbv && matchesFlavors;
 }
 
 const { filtered, filters, resetFilters } = useFilter<CocktailRecipe, FilterState>(sortedRecipes, defaultFilters(), matchesRecipe);

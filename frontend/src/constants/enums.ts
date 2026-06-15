@@ -1,7 +1,9 @@
 import type {
   Difficulty,
+  FlavorProfile,
   GlassType,
   IngredientCategory,
+  IngredientFlavor,
   IngredientUnit,
   MixMethod,
   SelectOption,
@@ -53,6 +55,31 @@ export const THEME_MODE = {
   Light: 'light',
   Dark: 'dark'
 } as const satisfies Record<string, ThemeMode>;
+
+export const FLAVOR_PROFILE = {
+  Sweet: 'sweet',
+  Sour: 'sour',
+  Bitter: 'bitter',
+  Salty: 'salty',
+  Umami: 'umami',
+  Strong: 'strong',
+  Light: 'light',
+  Fruity: 'fruity',
+  Aromatic: 'aromatic',
+  Sparkling: 'sparkling'
+} as const satisfies Record<string, FlavorProfile>;
+
+export const DEFAULT_FLAVOR: IngredientFlavor = {
+  sweet: 0,
+  sour: 0,
+  bitter: 0,
+  salty: 0,
+  umami: 0,
+  body: 0,
+  fruity: 0,
+  aromatic: 0,
+  sparkling: 0
+};
 
 export const GLASS_TYPE_OPTIONS: SelectOption<GlassType>[] = [
   { value: GLASS_TYPE.Coupe, label: '鸡尾酒杯' },
@@ -112,3 +139,20 @@ export const INGREDIENT_CATEGORY_LABELS: Record<IngredientCategory, string> = Ob
 export const DIFFICULTY_LABELS: Record<Difficulty, string> = Object.fromEntries(
   DIFFICULTY_OPTIONS.map((option) => [option.value, option.label])
 ) as Record<Difficulty, string>;
+
+export const FLAVOR_PROFILE_OPTIONS: SelectOption<FlavorProfile>[] = [
+  { value: FLAVOR_PROFILE.Sweet, label: '甜' },
+  { value: FLAVOR_PROFILE.Sour, label: '酸' },
+  { value: FLAVOR_PROFILE.Bitter, label: '苦' },
+  { value: FLAVOR_PROFILE.Salty, label: '咸' },
+  { value: FLAVOR_PROFILE.Umami, label: '鲜' },
+  { value: FLAVOR_PROFILE.Strong, label: '浓郁' },
+  { value: FLAVOR_PROFILE.Light, label: '清淡' },
+  { value: FLAVOR_PROFILE.Fruity, label: '果味' },
+  { value: FLAVOR_PROFILE.Aromatic, label: '芳香' },
+  { value: FLAVOR_PROFILE.Sparkling, label: '气泡' }
+];
+
+export const FLAVOR_PROFILE_LABELS: Record<FlavorProfile, string> = Object.fromEntries(
+  FLAVOR_PROFILE_OPTIONS.map((option) => [option.value, option.label])
+) as Record<FlavorProfile, string>;

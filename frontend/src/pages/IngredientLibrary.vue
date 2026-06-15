@@ -71,7 +71,7 @@ import { storeToRefs } from 'pinia';
 import EmptyState from '../components/common/EmptyState.vue';
 import FilterBar from '../components/common/FilterBar.vue';
 import IngredientTag from '../components/common/IngredientTag.vue';
-import { INGREDIENT_CATEGORY, INGREDIENT_CATEGORY_LABELS, INGREDIENT_CATEGORY_OPTIONS } from '../constants/enums';
+import { DEFAULT_FLAVOR, INGREDIENT_CATEGORY, INGREDIENT_CATEGORY_LABELS, INGREDIENT_CATEGORY_OPTIONS } from '../constants/enums';
 import { useFilter } from '../hooks/useFilter';
 import { useIngredientStore, type IngredientPayload } from '../stores/useIngredientStore';
 import type { Ingredient } from '../types/ingredient';
@@ -88,7 +88,8 @@ const form = reactive<IngredientPayload>({
   category: INGREDIENT_CATEGORY.BaseSpirit,
   abv: 40,
   description: '',
-  color: '#C2772E'
+  color: '#C2772E',
+  flavor: { ...DEFAULT_FLAVOR }
 });
 
 function defaultFilters(): FilterState {
@@ -98,7 +99,8 @@ function defaultFilters(): FilterState {
     maxAbv: 100,
     difficulties: [],
     tags: [],
-    category: ''
+    category: '',
+    flavors: []
   };
 }
 
@@ -124,7 +126,8 @@ function resetForm(): void {
     category: INGREDIENT_CATEGORY.BaseSpirit as IngredientCategory,
     abv: 40,
     description: '',
-    color: '#C2772E'
+    color: '#C2772E',
+    flavor: { ...DEFAULT_FLAVOR }
   });
 }
 
@@ -139,7 +142,8 @@ function editIngredient(ingredient: Ingredient): void {
     category: ingredient.category,
     abv: ingredient.abv,
     description: ingredient.description,
-    color: ingredient.color
+    color: ingredient.color,
+    flavor: ingredient.flavor ? { ...ingredient.flavor } : { ...DEFAULT_FLAVOR }
   });
 }
 
@@ -160,7 +164,8 @@ function saveIngredient(): void {
     category: form.category,
     abv: Math.max(0, Math.min(100, Number(form.abv))),
     description: form.description.trim(),
-    color: form.color
+    color: form.color,
+    flavor: form.flavor ? { ...form.flavor } : { ...DEFAULT_FLAVOR }
   };
 
   if (editingId.value) {

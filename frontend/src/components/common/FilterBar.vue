@@ -70,12 +70,28 @@
         </button>
       </div>
     </div>
+
+    <div v-if="showRecipeFilters" class="flex flex-col gap-2 text-sm font-semibold text-[var(--color-muted)] md:col-span-4">
+      口味
+      <div class="flex flex-wrap gap-2">
+        <button
+          v-for="option in FLAVOR_PROFILE_OPTIONS"
+          :key="option.value"
+          type="button"
+          class="chip"
+          :class="{ 'chip-active': filters.flavors.includes(option.value) }"
+          @click="toggleFlavor(option.value)"
+        >
+          {{ option.label }}
+        </button>
+      </div>
+    </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import { DIFFICULTY_OPTIONS, INGREDIENT_CATEGORY_OPTIONS, STYLE_TAG_OPTIONS } from '../../constants/enums';
-import type { Difficulty } from '../../types/enums';
+import { DIFFICULTY_OPTIONS, FLAVOR_PROFILE_OPTIONS, INGREDIENT_CATEGORY_OPTIONS, STYLE_TAG_OPTIONS } from '../../constants/enums';
+import type { Difficulty, FlavorProfile } from '../../types/enums';
 import type { FilterState } from '../../types/recipe';
 
 interface FilterBarProps {
@@ -117,5 +133,12 @@ function toggleTag(tag: string): void {
     ? props.filters.tags.filter((item) => item !== tag)
     : [...props.filters.tags, tag];
   commit({ ...props.filters, tags });
+}
+
+function toggleFlavor(flavor: FlavorProfile): void {
+  const flavors = props.filters.flavors.includes(flavor)
+    ? props.filters.flavors.filter((item) => item !== flavor)
+    : [...props.filters.flavors, flavor];
+  commit({ ...props.filters, flavors });
 }
 </script>

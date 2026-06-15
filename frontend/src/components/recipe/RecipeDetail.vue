@@ -29,6 +29,19 @@
         </div>
       </div>
 
+      <div v-if="flavorProfiles.length" class="mt-8">
+        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--color-muted)]">口味画像</p>
+        <div class="mt-3 flex flex-wrap gap-2">
+          <span
+            v-for="profile in flavorProfiles"
+            :key="profile"
+            class="rounded-full bg-[var(--color-accent)]/10 px-4 py-1.5 text-sm font-semibold text-[var(--color-accent)]"
+          >
+            {{ FLAVOR_PROFILE_LABELS[profile] }}
+          </span>
+        </div>
+      </div>
+
       <div class="mt-8 flex flex-wrap gap-2">
         <span v-for="tag in recipe.tags" :key="tag" class="rounded-full border border-[var(--color-border)] px-3 py-1 text-sm text-[var(--color-muted)]">{{ tag }}</span>
       </div>
@@ -75,9 +88,12 @@
 import { computed } from 'vue';
 import GlassIcon from '../common/GlassIcon.vue';
 import IngredientTag from '../common/IngredientTag.vue';
+import { FLAVOR_PROFILE_LABELS } from '../../constants/enums';
 import type { Ingredient } from '../../types/ingredient';
 import type { CocktailRecipe, RecipeIngredient } from '../../types/recipe';
+import type { FlavorProfile } from '../../types/enums';
 import { calculateRecipeAbv } from '../../utils/abvCalculator';
+import { calculateFlavorProfiles } from '../../utils/flavorCalculator';
 import { formatAbv, formatDate, formatDifficulty, formatGlassType, formatMixMethod } from '../../utils/format';
 
 interface RecipeDetailProps {
@@ -111,4 +127,5 @@ const ingredientRows = computed<IngredientRow[]>(() => {
 });
 
 const recipeAbv = computed(() => calculateRecipeAbv(props.recipe, props.ingredients));
+const flavorProfiles = computed<FlavorProfile[]>(() => calculateFlavorProfiles(props.recipe, props.ingredients));
 </script>

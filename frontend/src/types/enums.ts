@@ -10,6 +10,20 @@ export type IngredientUnit = 'ml' | 'oz' | 'dash' | 'drop' | 'piece';
 
 export type ThemeMode = 'light' | 'dark';
 
+export type FlavorProfile = 'sweet' | 'sour' | 'bitter' | 'salty' | 'umami' | 'strong' | 'light' | 'fruity' | 'aromatic' | 'sparkling';
+
+export interface IngredientFlavor {
+  sweet: number;
+  sour: number;
+  bitter: number;
+  salty: number;
+  umami: number;
+  body: number;
+  fruity: number;
+  aromatic: number;
+  sparkling: number;
+}
+
 export interface SelectOption<T extends string> {
   value: T;
   label: string;

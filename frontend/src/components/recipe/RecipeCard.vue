@@ -10,6 +10,16 @@
 
     <p class="mt-4 line-clamp-3 text-sm leading-6 text-[var(--color-muted)]">{{ recipe.description }}</p>
 
+    <div v-if="flavorProfiles.length" class="mt-4 flex flex-wrap gap-2">
+      <span
+        v-for="profile in flavorProfiles"
+        :key="profile"
+        class="rounded-full bg-[var(--color-accent)]/10 px-3 py-1 text-xs font-semibold text-[var(--color-accent)]"
+      >
+        {{ FLAVOR_PROFILE_LABELS[profile] }}
+      </span>
+    </div>
+
     <div class="mt-5 flex flex-wrap gap-2">
       <IngredientTag
         v-for="item in visibleIngredientRows"
@@ -42,10 +52,12 @@
 import { computed } from 'vue';
 import GlassIcon from '../common/GlassIcon.vue';
 import IngredientTag from '../common/IngredientTag.vue';
-import { DIFFICULTY_LABELS } from '../../constants/enums';
+import { DIFFICULTY_LABELS, FLAVOR_PROFILE_LABELS } from '../../constants/enums';
 import type { Ingredient } from '../../types/ingredient';
 import type { CocktailRecipe, RecipeIngredient } from '../../types/recipe';
+import type { FlavorProfile } from '../../types/enums';
 import { calculateRecipeAbv } from '../../utils/abvCalculator';
+import { calculateFlavorProfiles } from '../../utils/flavorCalculator';
 import { formatAbv } from '../../utils/format';
 
 interface RecipeCardProps {
@@ -80,4 +92,5 @@ const visibleIngredientRows = computed<IngredientRow[]>(() => {
 
 const recipeAbv = computed(() => calculateRecipeAbv(props.recipe, props.ingredients));
 const difficultyLabel = computed(() => DIFFICULTY_LABELS[props.recipe.difficulty]);
+const flavorProfiles = computed<FlavorProfile[]>(() => calculateFlavorProfiles(props.recipe, props.ingredients));
 </script>

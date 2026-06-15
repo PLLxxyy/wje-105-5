@@ -1,5 +1,6 @@
-import { INGREDIENT_CATEGORY } from './enums';
+import { DEFAULT_FLAVOR, INGREDIENT_CATEGORY } from './enums';
 import type { Ingredient } from '../types/ingredient';
+import type { IngredientFlavor } from '../types/enums';
 
 export const DEFAULT_INGREDIENT_IDS = {
   bourbon: '11111111-1111-4111-8111-111111111111',
@@ -24,6 +25,27 @@ export const DEFAULT_INGREDIENT_IDS = {
   ice: '16161616-1616-4161-8161-161616161616'
 } as const;
 
+const BOURBON_FLAVOR: IngredientFlavor = { ...DEFAULT_FLAVOR, sweet: 6, body: 8, aromatic: 5 };
+const WHITE_RUM_FLAVOR: IngredientFlavor = { ...DEFAULT_FLAVOR, sweet: 3, body: 4, aromatic: 3 };
+const GIN_FLAVOR: IngredientFlavor = { ...DEFAULT_FLAVOR, bitter: 4, aromatic: 9, body: 5 };
+const VODKA_FLAVOR: IngredientFlavor = { ...DEFAULT_FLAVOR, body: 4 };
+const TEQUILA_FLAVOR: IngredientFlavor = { ...DEFAULT_FLAVOR, sweet: 2, body: 6, aromatic: 4, umami: 2 };
+const BRANDY_FLAVOR: IngredientFlavor = { ...DEFAULT_FLAVOR, sweet: 4, fruity: 6, body: 7, aromatic: 6 };
+const DRY_VERMOUTH_FLAVOR: IngredientFlavor = { ...DEFAULT_FLAVOR, bitter: 5, aromatic: 6, body: 3 };
+const SWEET_VERMOUTH_FLAVOR: IngredientFlavor = { ...DEFAULT_FLAVOR, sweet: 6, bitter: 3, aromatic: 6, body: 4 };
+const COINTREAU_FLAVOR: IngredientFlavor = { ...DEFAULT_FLAVOR, sweet: 8, fruity: 8, aromatic: 7, body: 5 };
+const LIME_JUICE_FLAVOR: IngredientFlavor = { ...DEFAULT_FLAVOR, sour: 9, sweet: 1, fruity: 8, aromatic: 5 };
+const LEMON_JUICE_FLAVOR: IngredientFlavor = { ...DEFAULT_FLAVOR, sour: 9, sweet: 1, fruity: 7, aromatic: 5 };
+const CRANBERRY_JUICE_FLAVOR: IngredientFlavor = { ...DEFAULT_FLAVOR, sour: 6, sweet: 5, fruity: 8, bitter: 2 };
+const ORANGE_JUICE_FLAVOR: IngredientFlavor = { ...DEFAULT_FLAVOR, sweet: 6, sour: 3, fruity: 9, aromatic: 5 };
+const SIMPLE_SYRUP_FLAVOR: IngredientFlavor = { ...DEFAULT_FLAVOR, sweet: 10, body: 4 };
+const GRENADINE_FLAVOR: IngredientFlavor = { ...DEFAULT_FLAVOR, sweet: 9, fruity: 6, body: 5 };
+const ANGOSTURA_FLAVOR: IngredientFlavor = { ...DEFAULT_FLAVOR, bitter: 10, aromatic: 9, sweet: 2 };
+const SODA_WATER_FLAVOR: IngredientFlavor = { ...DEFAULT_FLAVOR, sparkling: 10 };
+const TONIC_WATER_FLAVOR: IngredientFlavor = { ...DEFAULT_FLAVOR, bitter: 5, sparkling: 9, sweet: 2, aromatic: 3 };
+const MINT_FLAVOR: IngredientFlavor = { ...DEFAULT_FLAVOR, aromatic: 9, bitter: 2 };
+const ICE_FLAVOR: IngredientFlavor = { ...DEFAULT_FLAVOR };
+
 export const DEFAULT_INGREDIENTS: Ingredient[] = [
   {
     id: DEFAULT_INGREDIENT_IDS.bourbon,
@@ -31,7 +53,8 @@ export const DEFAULT_INGREDIENTS: Ingredient[] = [
     category: INGREDIENT_CATEGORY.BaseSpirit,
     abv: 40,
     color: '#C2772E',
-    description: '美国经典威士忌，焦糖和香草风味'
+    description: '美国经典威士忌，焦糖和香草风味',
+    flavor: BOURBON_FLAVOR
   },
   {
     id: DEFAULT_INGREDIENT_IDS.whiteRum,
@@ -39,7 +62,8 @@ export const DEFAULT_INGREDIENTS: Ingredient[] = [
     category: INGREDIENT_CATEGORY.BaseSpirit,
     abv: 40,
     color: '#F5F5DC',
-    description: '清爽的加勒比朗姆酒'
+    description: '清爽的加勒比朗姆酒',
+    flavor: WHITE_RUM_FLAVOR
   },
   {
     id: DEFAULT_INGREDIENT_IDS.gin,
@@ -47,7 +71,8 @@ export const DEFAULT_INGREDIENTS: Ingredient[] = [
     category: INGREDIENT_CATEGORY.BaseSpirit,
     abv: 40,
     color: '#E8E8D0',
-    description: '杜松子风味烈酒'
+    description: '杜松子风味烈酒',
+    flavor: GIN_FLAVOR
   },
   {
     id: DEFAULT_INGREDIENT_IDS.vodka,
@@ -55,7 +80,8 @@ export const DEFAULT_INGREDIENTS: Ingredient[] = [
     category: INGREDIENT_CATEGORY.BaseSpirit,
     abv: 40,
     color: '#F0F0F0',
-    description: '纯净中性烈酒'
+    description: '纯净中性烈酒',
+    flavor: VODKA_FLAVOR
   },
   {
     id: DEFAULT_INGREDIENT_IDS.tequila,
@@ -63,7 +89,8 @@ export const DEFAULT_INGREDIENTS: Ingredient[] = [
     category: INGREDIENT_CATEGORY.BaseSpirit,
     abv: 40,
     color: '#D4A574',
-    description: '墨西哥经典烈酒'
+    description: '墨西哥经典烈酒',
+    flavor: TEQUILA_FLAVOR
   },
   {
     id: DEFAULT_INGREDIENT_IDS.brandy,
@@ -71,7 +98,8 @@ export const DEFAULT_INGREDIENTS: Ingredient[] = [
     category: INGREDIENT_CATEGORY.BaseSpirit,
     abv: 40,
     color: '#8B4513',
-    description: '法国经典葡萄烈酒'
+    description: '法国经典葡萄烈酒',
+    flavor: BRANDY_FLAVOR
   },
   {
     id: DEFAULT_INGREDIENT_IDS.dryVermouth,
@@ -79,7 +107,8 @@ export const DEFAULT_INGREDIENTS: Ingredient[] = [
     category: INGREDIENT_CATEGORY.Liqueur,
     abv: 18,
     color: '#C5B358',
-    description: '干型加香葡萄酒'
+    description: '干型加香葡萄酒',
+    flavor: DRY_VERMOUTH_FLAVOR
   },
   {
     id: DEFAULT_INGREDIENT_IDS.sweetVermouth,
@@ -87,7 +116,8 @@ export const DEFAULT_INGREDIENTS: Ingredient[] = [
     category: INGREDIENT_CATEGORY.Liqueur,
     abv: 16,
     color: '#8B0000',
-    description: '甜型加香葡萄酒'
+    description: '甜型加香葡萄酒',
+    flavor: SWEET_VERMOUTH_FLAVOR
   },
   {
     id: DEFAULT_INGREDIENT_IDS.cointreau,
@@ -95,7 +125,8 @@ export const DEFAULT_INGREDIENTS: Ingredient[] = [
     category: INGREDIENT_CATEGORY.Liqueur,
     abv: 40,
     color: '#FFA500',
-    description: '橙味利口酒'
+    description: '橙味利口酒',
+    flavor: COINTREAU_FLAVOR
   },
   {
     id: DEFAULT_INGREDIENT_IDS.limeJuice,
@@ -103,7 +134,8 @@ export const DEFAULT_INGREDIENTS: Ingredient[] = [
     category: INGREDIENT_CATEGORY.Juice,
     abv: 0,
     color: '#90EE90',
-    description: '新鲜青柠汁'
+    description: '新鲜青柠汁',
+    flavor: LIME_JUICE_FLAVOR
   },
   {
     id: DEFAULT_INGREDIENT_IDS.lemonJuice,
@@ -111,7 +143,8 @@ export const DEFAULT_INGREDIENTS: Ingredient[] = [
     category: INGREDIENT_CATEGORY.Juice,
     abv: 0,
     color: '#FFF44F',
-    description: '新鲜柠檬汁'
+    description: '新鲜柠檬汁',
+    flavor: LEMON_JUICE_FLAVOR
   },
   {
     id: DEFAULT_INGREDIENT_IDS.cranberryJuice,
@@ -119,7 +152,8 @@ export const DEFAULT_INGREDIENTS: Ingredient[] = [
     category: INGREDIENT_CATEGORY.Juice,
     abv: 0,
     color: '#DC143C',
-    description: '酸甜蔓越莓汁'
+    description: '酸甜蔓越莓汁',
+    flavor: CRANBERRY_JUICE_FLAVOR
   },
   {
     id: DEFAULT_INGREDIENT_IDS.orangeJuice,
@@ -127,7 +161,8 @@ export const DEFAULT_INGREDIENTS: Ingredient[] = [
     category: INGREDIENT_CATEGORY.Juice,
     abv: 0,
     color: '#FFA500',
-    description: '鲜榨橙汁'
+    description: '鲜榨橙汁',
+    flavor: ORANGE_JUICE_FLAVOR
   },
   {
     id: DEFAULT_INGREDIENT_IDS.simpleSyrup,
@@ -135,7 +170,8 @@ export const DEFAULT_INGREDIENTS: Ingredient[] = [
     category: INGREDIENT_CATEGORY.Syrup,
     abv: 0,
     color: '#FFFFF0',
-    description: '1:1 白糖与水'
+    description: '1:1 白糖与水',
+    flavor: SIMPLE_SYRUP_FLAVOR
   },
   {
     id: DEFAULT_INGREDIENT_IDS.grenadine,
@@ -143,7 +179,8 @@ export const DEFAULT_INGREDIENTS: Ingredient[] = [
     category: INGREDIENT_CATEGORY.Syrup,
     abv: 0,
     color: '#8B0000',
-    description: '石榴风味红色糖浆'
+    description: '石榴风味红色糖浆',
+    flavor: GRENADINE_FLAVOR
   },
   {
     id: DEFAULT_INGREDIENT_IDS.angostura,
@@ -151,7 +188,8 @@ export const DEFAULT_INGREDIENTS: Ingredient[] = [
     category: INGREDIENT_CATEGORY.Bitters,
     abv: 44,
     color: '#8B0000',
-    description: '经典芳香苦精'
+    description: '经典芳香苦精',
+    flavor: ANGOSTURA_FLAVOR
   },
   {
     id: DEFAULT_INGREDIENT_IDS.sodaWater,
@@ -159,7 +197,8 @@ export const DEFAULT_INGREDIENTS: Ingredient[] = [
     category: INGREDIENT_CATEGORY.Soda,
     abv: 0,
     color: '#F0FFFF',
-    description: '碳酸水'
+    description: '碳酸水',
+    flavor: SODA_WATER_FLAVOR
   },
   {
     id: DEFAULT_INGREDIENT_IDS.tonicWater,
@@ -167,7 +206,8 @@ export const DEFAULT_INGREDIENTS: Ingredient[] = [
     category: INGREDIENT_CATEGORY.Soda,
     abv: 0,
     color: '#F0FFFF',
-    description: '奎宁风味碳酸水'
+    description: '奎宁风味碳酸水',
+    flavor: TONIC_WATER_FLAVOR
   },
   {
     id: DEFAULT_INGREDIENT_IDS.mint,
@@ -175,7 +215,8 @@ export const DEFAULT_INGREDIENTS: Ingredient[] = [
     category: INGREDIENT_CATEGORY.Other,
     abv: 0,
     color: '#228B22',
-    description: '新鲜薄荷叶'
+    description: '新鲜薄荷叶',
+    flavor: MINT_FLAVOR
   },
   {
     id: DEFAULT_INGREDIENT_IDS.ice,
@@ -183,7 +224,8 @@ export const DEFAULT_INGREDIENTS: Ingredient[] = [
     category: INGREDIENT_CATEGORY.Other,
     abv: 0,
     color: '#B0E0E6',
-    description: '调制用冰块'
+    description: '调制用冰块',
+    flavor: ICE_FLAVOR
   }
 ];
 

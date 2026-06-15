@@ -1,4 +1,4 @@
-import type { Difficulty, GlassType, IngredientUnit, MixMethod } from './enums';
+import type { Difficulty, FlavorProfile, GlassType, IngredientUnit, MixMethod } from './enums';
 
 export interface RecipeIngredient {
   id: string;
@@ -33,4 +33,5 @@ export interface FilterState {
   difficulties: Difficulty[];
   tags: string[];
   category: string;
+  flavors: FlavorProfile[];
 }
